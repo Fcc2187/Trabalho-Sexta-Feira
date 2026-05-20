@@ -46,6 +46,7 @@ def send_confirmation_email(payload: dict) -> None:
     protocol = payload.get("protocolo", "")
     request_type = payload.get("tipoSolicitacao", "")
     details = payload.get("detalhes", "")
+    mensagem = payload.get("mensagem", "")
 
     subject = f"Confirmação de recebimento da solicitação - {protocol}"
     text_body = (
@@ -59,17 +60,18 @@ def send_confirmation_email(payload: dict) -> None:
     )
     html_body = f"""
     <html>
-      <body style="font-family: Arial, sans-serif; color: #1b4332; line-height: 1.6;">
-        <h2 style="margin: 0 0 12px;">Confirmação de recebimento</h2>
-        <p>Olá, <strong>{name}</strong>.</p>
-        <p>Recebemos sua solicitação de exercício de direitos de titular encaminhada para <strong>{CLUB_NAME}</strong>.</p>
-        <p><strong>Tipo de solicitação:</strong> {request_type}<br>
-        <strong>Protocolo:</strong> {protocol}</p>
-        <p>Obrigado pelo seu feedback. Sua solicitação será analisada pela nossa equipe responsável.</p>
-        <p>Se precisar de retorno adicional, responda este e-mail ou contate <strong>{REPLY_TO}</strong>.</p>
-        <hr style="border: 0; border-top: 1px solid #d8e5db; margin: 18px 0;">
-        <p style="font-size: 13px; color: #555;"><strong>Detalhes informados:</strong><br>{details or 'Sem detalhes adicionais.'}</p>
-      </body>
+        <body style="font-family: Arial, sans-serif; color: #1b4332; line-height: 1.6;">
+            <h2 style="margin: 0 0 12px;">Confirmação de recebimento</h2>
+            <p>Olá, <strong>{name}</strong>.</p>
+            <p>Recebemos sua solicitação de exercício de direitos de titular encaminhada para <strong>{CLUB_NAME}</strong>.</p>
+            <p><strong>Tipo de solicitação:</strong> {request_type}<br>
+            <strong>Protocolo:</strong> {protocol}</p>
+            <p>Obrigado pelo seu feedback. Sua solicitação será analisada pela nossa equipe responsável.</p>
+            <p>Se precisar de retorno adicional, responda este e-mail ou contate <strong>{REPLY_TO}</strong>.</p>
+            <hr style="border: 0; border-top: 1px solid #d8e5db; margin: 18px 0;">
+            <p style="font-size: 13px; color: #555;"><strong>Detalhes informados:</strong><br>{details or 'Sem detalhes adicionais.'}</p>
+            <p style="font-size: 13px; color: #555;"><strong>Mensagem do usuário:</strong><br>{mensagem or 'Sem mensagem.'}</p>
+        </body>
     </html>
     """
 
